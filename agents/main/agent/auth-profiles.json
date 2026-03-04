@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "profiles": {
+    "moonshot:default": {
+      "type": "api_key",
+      "provider": "moonshot",
+      "key": "sk-xSKNRDCzGRC6YaHQYISMYetgJDgAQEUStxAWdTQd3PhzN2Co"
+    }
+  },
+  "lastGood": {
+    "moonshot": "moonshot:default"
+  },
+  "usageStats": {
+    "moonshot:default": {
+      "lastUsed": 1772621120523,
+      "errorCount": 0
+    }
+  }
+}

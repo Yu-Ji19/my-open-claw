@@ -1,0 +1,425 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.23",
+    "lastTouchedAt": "2026-03-04T10:24:17.204Z"
+  },
+  "env": {
+    "MOONSHOT_API_KEY": "sk-xSKNRDCzGRC6YaHQYISMYetgJDgAQEUStxAWdTQd3PhzN2Co"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-04T10:24:17.187Z",
+    "lastRunVersion": "2026.2.23",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "diagnostics": {
+    "enabled": true,
+    "otel": {
+      "enabled": true,
+      "endpoint": "http://localhost:3000/otlp",
+      "serviceName": "openclaw-gateway-inst_4b0d0c49",
+      "traces": true,
+      "metrics": false,
+      "logs": false,
+      "flushIntervalMs": 30000
+    }
+  },
+  "browser": {
+    "defaultProfile": "openclaw"
+  },
+  "auth": {
+    "profiles": {
+      "moonshot:default": {
+        "provider": "moonshot",
+        "mode": "api_key"
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "custom_proxy": {
+        "baseUrl": "https://bridge.mymonster.ai/v1",
+        "apiKey": "sk-openclaw-0nW-wCi_QksoKr4v9GR2_a1nh-ZCgjAT",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "gpt-5",
+            "name": "gpt-5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 16384
+          }
+        ]
+      },
+      "moonshot": {
+        "baseUrl": "https://api.moonshot.ai/v1",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "kimi-k2.5",
+            "name": "Kimi K2.5",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 256000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "moonshot/kimi-k2.5"
+      },
+      "models": {
+        "moonshot/kimi-k2.5": {
+          "alias": "Kimi"
+        }
+      },
+      "workspace": "/Users/yu/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8,
+        "maxSpawnDepth": 2,
+        "maxChildrenPerAgent": 5,
+        "runTimeoutSeconds": 900
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "name": "Main",
+        "workspace": "/Users/yu/.openclaw/workspace",
+        "skills": [
+          "prompt-optimization",
+          "web-research",
+          "task-planning",
+          "weather",
+          "summarize",
+          "session-logs",
+          "model-usage",
+          "oracle",
+          "healthcheck",
+          "canvas",
+          "clawhub"
+        ],
+        "subagents": {
+          "allowAgents": ["*"]
+        },
+        "tools": {
+          "profile": "full",
+          "allow": [
+            "subagents",
+            "sessions_spawn",
+            "agents_list",
+            "read",
+            "write",
+            "edit"
+          ]
+        }
+      },
+      {
+        "id": "sys-agent-optimizer",
+        "name": "Agent Optimizer",
+        "workspace": "/Users/yu/.openclaw/agents/sys-agent-optimizer/agent",
+        "agentDir": "/Users/yu/.openclaw/agents/sys-agent-optimizer/agent",
+        "skills": [
+          "config-optimization",
+          "skill-management",
+          "session-analysis",
+          "knowledge-research",
+          "session-logs",
+          "skill-creator",
+          "clawhub",
+          "model-usage",
+          "summarize",
+          "xurl",
+          "healthcheck",
+          "oracle",
+          "github",
+          "gh-issues",
+          "coding-agent",
+          "nano-pdf",
+          "sag"
+        ],
+        "tools": {
+          "profile": "full",
+          "allow": [
+            "browser"
+          ]
+        }
+      },
+      {
+        "id": "sys-software-installer",
+        "name": "Software Installer",
+        "workspace": "/Users/yu/.openclaw/agents/sys-software-installer/agent",
+        "agentDir": "/Users/yu/.openclaw/agents/sys-software-installer/agent",
+        "skills": [
+          "software-download",
+          "github",
+          "gh-issues",
+          "xurl",
+          "healthcheck",
+          "coding-agent",
+          "tmux",
+          "session-logs",
+          "summarize",
+          "oracle"
+        ],
+        "tools": {
+          "profile": "full",
+          "allow": [
+            "browser"
+          ]
+        }
+      },
+      {
+        "id": "douyin-content",
+        "name": "Douyin Content Planner",
+        "workspace": "/Users/yu/.openclaw/agents/douyin-content/agent",
+        "agentDir": "/Users/yu/.openclaw/agents/douyin-content/agent",
+        "skills": [
+          "canvas",
+          "prose",
+          "xurl",
+          "summarize",
+          "nano-pdf",
+          "peekaboo",
+          "camsnap",
+          "video-frames",
+          "session-logs",
+          "weather",
+          "oracle"
+        ]
+      },
+      {
+        "id": "feishu-setup-assistant",
+        "name": "Feishu Setup Assistant",
+        "workspace": "/Users/yu/.openclaw/agents/sys-feishu-setup/agent",
+        "agentDir": "/Users/yu/.openclaw/agents/feishu-setup-assistant/agent",
+        "model": "moonshot/kimi-k2.5",
+        "skills": [
+          "feishu-setup",
+          "xurl",
+          "healthcheck",
+          "session-logs",
+          "oracle"
+        ],
+        "tools": {
+          "profile": "full",
+          "allow": [
+            "browser"
+          ]
+        }
+      },
+      {
+        "id": "local-executor",
+        "name": "Local Executor",
+        "workspace": "/Users/yu/.openclaw/workspace",
+        "model": "moonshot/kimi-k2.5",
+        "skills": [
+          "coding-agent",
+          "github",
+          "session-logs",
+          "summarize",
+          "oracle",
+          "healthcheck"
+        ],
+        "tools": {
+          "profile": "full",
+          "allow": [
+            "exec",
+            "process",
+            "read",
+            "write",
+            "edit",
+            "browser"
+          ]
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "feishu",
+        "accountId": "default"
+      }
+    }
+  ],
+  "messages": {
+    "groupChat": {
+      "historyLimit": 1
+    },
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "cron": {
+    "enabled": true,
+    "maxConcurrentRuns": 2,
+    "sessionRetention": "24h"
+  },
+  "channels": {
+    "whatsapp": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "historyLimit": 0,
+      "debounceMs": 0,
+      "mediaMaxMb": 50
+    },
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "historyLimit": 0,
+      "streaming": "off"
+    },
+    "discord": {
+      "enabled": true,
+      "groupPolicy": "allowlist",
+      "historyLimit": 0,
+      "streaming": "off"
+    },
+    "slack": {
+      "mode": "socket",
+      "webhookPath": "/slack/events",
+      "enabled": true,
+      "userTokenReadOnly": true,
+      "groupPolicy": "allowlist",
+      "historyLimit": 0,
+      "streaming": "partial",
+      "nativeStreaming": true
+    },
+    "signal": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "historyLimit": 0
+    },
+    "imessage": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "historyLimit": 0
+    },
+    "msteams": {
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "historyLimit": 0
+    },
+    "feishu": {
+      "allowFrom": [
+        "*"
+      ],
+      "appId": "cli_a92eba484579dbef",
+      "appSecret": "8XTWLitazpzm74cUyZJ4ffU1W8OiDBlC",
+      "dmPolicy": "open",
+      "domain": "feishu",
+      "enabled": true,
+      "groupAllowFrom": [
+        "oc_09656c416c6c5c910ce1d2f63a4d0be6"
+      ],
+      "groupPolicy": "mention",
+      "historyLimit": 0
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "controlUi": {
+      "allowedOrigins": [
+        "file://",
+        "null",
+        "http://localhost:5173"
+      ]
+    },
+    "auth": {
+      "mode": "token",
+      "token": "f70b110766425175009950c3def09d299b48603a96158e5b"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "plugins": {
+    "allow": [
+      "diagnostics-otel",
+      "feishu",
+      "telegram",
+      "whatsapp",
+      "discord",
+      "slack",
+      "signal",
+      "imessage",
+      "msteams"
+    ],
+    "entries": {
+      "diagnostics-otel": {
+        "enabled": true
+      },
+      "feishu": {
+        "enabled": true
+      },
+      "msteams": {
+        "enabled": true
+      }
+    },
+    "installs": {
+      "feishu": {
+        "source": "npm",
+        "spec": "@openclaw/feishu",
+        "installPath": "/Users/yu/.openclaw/extensions/feishu",
+        "version": "2026.2.25",
+        "resolvedName": "@openclaw/feishu",
+        "resolvedVersion": "2026.2.25",
+        "resolvedSpec": "@openclaw/feishu@2026.2.25",
+        "integrity": "sha512-e00s7w5bJ78VmHN3qGz8c82E61/sTCm8bjFpyM22a8TQwYHLIf3QWVNVGRVMq06n0LKEvlT/S00owekwb88qVA==",
+        "shasum": "1ff55e065b12a70c489a157781f70223fa332cad",
+        "resolvedAt": "2026-03-01T09:22:45.545Z",
+        "installedAt": "2026-03-01T09:22:51.097Z"
+      }
+    }
+  }
+}

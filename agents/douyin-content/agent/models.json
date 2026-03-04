@@ -1,0 +1,53 @@
+{
+  "providers": {
+    "moonshot": {
+      "baseUrl": "https://api.moonshot.ai/v1",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "kimi-k2.5",
+          "name": "Kimi K2.5",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 256000,
+          "maxTokens": 8192,
+          "api": "openai-completions"
+        }
+      ],
+      "apiKey": "sk-xSKNRDCzGRC6YaHQYISMYetgJDgAQEUStxAWdTQd3PhzN2Co"
+    },
+    "custom_proxy": {
+      "baseUrl": "https://bridge.mymonster.ai/v1",
+      "apiKey": "sk-openclaw-0nW-wCi_QksoKr4v9GR2_a1nh-ZCgjAT",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "gpt-5",
+          "name": "gpt-5",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "api": "openai-completions"
+        }
+      ]
+    }
+  }
+}
